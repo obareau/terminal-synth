@@ -2,6 +2,27 @@
 
 All notable changes to Terminal-Synth are documented in this file.
 
+## [2.3.0] - 2026-12-01
+
+### 🍎 macOS : autorisations micro / caméra enfin mémorisées
+
+- **Signature ad hoc valide + hardened runtime + entitlements `audio-input` et `camera`** — les builds Mac précédents n'avaient qu'une signature Electron brute, invalide : macOS ne pouvait pas rattacher l'autorisation à l'app et la redemandait à chaque lancement (ou la refusait sans rien dire). Une autorisation par version suffit désormais.
+- **Timeout sur `desktopCapturer.getSources`** — l'app ne gèle plus quand un AirPlay / recopie d'écran est actif.
+- **Capture micro brute** — AGC, annulation d'écho et réduction de bruit désactivés : l'analyse FFT reçoit le vrai signal.
+- **Icône d'app personnalisée** (prompt terminal + spectre audio).
+
+### 🔷 Générateurs
+
+- **9 générateurs wireframe 3D** (Cube, Sphere, Morph Polyhedron, Tesseract…) — 142 générateurs au total.
+- **Recherche et tri** dans la liste des générateurs ; les raccourcis par générateur sont remplacés par un leader `g` + 2 lettres.
+- **Fix : Minitel 3615 ne compilait pas** (`active` est un mot réservé GLSL).
+- **Shaders extraits dans `shaders/*.glsl`** — un fichier par générateur, effet ou perturbateur, avec en-tête JSON style ISF.
+
+### ✨ UI
+
+- **Version et numéro de build lisibles sous le titre** : `v2.3.0 · build N (hash)`, N = nombre de commits.
+- Overlay texte désactivé par défaut + mode Ultra Low Cost ; conflit de raccourci `T` (thème / texte RECTA) retiré.
+
 ## [2.2.0] - 2026-07-12
 
 ### 🎛️ MIDI enfin fiable dans Electron + Learn universel
