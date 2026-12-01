@@ -14,10 +14,13 @@ const common = {
 
 const pkgVersion = JSON.parse(fs.readFileSync("package.json", "utf8")).version as string;
 let buildHash = "dev";
+let buildNumber = "0";
 try {
   buildHash = execSync("git rev-parse --short HEAD").toString().trim();
+  // Numéro de build = nombre de commits jusqu'à HEAD : monte à chaque commit.
+  buildNumber = execSync("git rev-list --count HEAD").toString().trim();
 } catch {
-  // pas de repo git disponible (ex: build depuis un tarball release) — garde "dev"
+  // pas de repo git disponible (ex: build depuis un tarball release) — garde "dev" / "0"
 }
 // Embarque shaders/**/*.glsl dans le bundle renderer sous forme de module "virtual:shader-library".
 const shaderLibraryPlugin: esbuild.Plugin = {
@@ -38,6 +41,7 @@ const shaderLibraryPlugin: esbuild.Plugin = {
 const versionDefines = {
   __APP_VERSION__: JSON.stringify(pkgVersion),
   __BUILD_HASH__: JSON.stringify(buildHash),
+  __BUILD_NUMBER__: JSON.stringify(buildNumber),
 };
 
 async function main(): Promise<void> {
