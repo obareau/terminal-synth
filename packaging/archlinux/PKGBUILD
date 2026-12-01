@@ -1,6 +1,6 @@
 # Maintainer: Olivier Bareau <olivier.bareau@gmail.com>
 pkgname=terminal-synth
-pkgver=2.3.0
+pkgver=2.3.1
 pkgrel=1
 pkgdesc="Synthétiseur visuel dark/industriel — WebGL2 audio-réactif, Adaptive Autoplay, MIDI Learn (générateurs/effets/disruptors, CC/note/pitch bend) avec moniteur MIDI live"
 arch=('x86_64')
@@ -15,7 +15,7 @@ source=(
   "terminal-synth.png"
 )
 sha256sums=(
-  'f1b30648b4ddd2852aa2a9543a4529b70f4dbe140f33a070f2db5c04b94c296b'
+  '146025799d5576f03027f0996e89d3de30e83472c2b172c37c3e639cf5d1e052'
   'd5c6af04ed589bd1ca62f19f75321a197f06f4c9531114ce7e022312971336e0'
   '914c52e97d364b036296a04cb4af693330903c618f8baa82235cbef55fe1c2ff'
 )
