@@ -3,7 +3,7 @@
 > **Synthétiseur visuel dark/industriel** — outil de performance live solo, piloté par Adaptive Autoplay, rendu WebGL2 audio-réactif.
 
 ![Status](https://img.shields.io/badge/status-Active%20Development-brightgreen)
-![Version](https://img.shields.io/badge/version-2.3.0-blue)
+![Version](https://img.shields.io/badge/version-2.3.1-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Windows%20|%20macOS%20|%20Linux-blueviolet)
 
@@ -37,10 +37,10 @@ makepkg -si
 Voir [`packaging/archlinux/README.md`](packaging/archlinux/README.md) pour le détail. Non publié sur l'AUR pour l'instant — usage local.
 
 ### macOS (Apple Silicon / Intel)
-1. Download `terminal-synth-2.3.0-arm64.dmg` (Apple Silicon) or `terminal-synth-2.3.0.dmg` (Intel) from [Releases](https://github.com/obareau/terminal-synth/releases)
+1. Download `terminal-synth-2.3.1-arm64.dmg` (Apple Silicon) or `terminal-synth-2.3.1.dmg` (Intel) from [Releases](https://github.com/obareau/terminal-synth/releases)
 2. Drag the app to Applications
 3. First launch: the app is signed ad hoc, not notarized — if macOS blocks it, open **System Settings › Privacy & Security** and click **Open Anyway**
-4. Allow microphone / camera access once; macOS remembers it for this version
+4. At launch, the app asks for microphone and camera access if missing: allow both once, macOS remembers it for this version
 
 ### Windows (Executable)
 1. Download `terminal-synth_2.2.0.exe` from [Releases](https://github.com/obareau/terminal-synth/releases)
@@ -343,5 +343,5 @@ Générateurs, effets, perturbateurs = **tactiques Recta** (combat visuel).
 
 ---
 
-**v2.3.0** · WebGL2 · 142 Generators · 57 Effects · 61 Disruptors · Industrial Mode · Adaptive Autoplay · Fade Transitions · Master Brightness · Media Loader · Text Layer · MIDI Learn (générateurs/effets/disruptors, CC/note/PB) + moniteur live
+**v2.3.1** · WebGL2 · 142 Generators · 57 Effects · 61 Disruptors · Industrial Mode · Adaptive Autoplay · Fade Transitions · Master Brightness · Media Loader · Text Layer · MIDI Learn (générateurs/effets/disruptors, CC/note/PB) + moniteur live
 *Dark industrial visual synthesizer for solo live performance — autoplay-driven, music-reactive.*

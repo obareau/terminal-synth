@@ -1,4 +1,4 @@
-import { app, BrowserWindow, session, desktopCapturer, ipcMain, dialog, screen } from "electron";
+import { app, BrowserWindow, session, desktopCapturer, ipcMain, dialog, screen, systemPreferences, shell } from "electron";
 import * as path from "node:path";
 import * as fs from "node:fs";
 import * as os from "node:os";
@@ -117,10 +117,53 @@ function createWindow(): void {
 }
 
 // Check for test mode
+/**
+ * macOS : vérifie à chaque lancement l'accès micro et caméra, et le demande
+ * explicitement s'il n'est pas accordé, AVANT d'ouvrir la fenêtre.
+ * Sans ça, Chromium ne déclenche la demande système qu'au premier getUserMedia,
+ * et l'audio / la webcam restaient muets tant qu'on ne repassait pas par là.
+ * Si l'accès a été refusé, macOS ne redemande plus jamais : on propose alors
+ * d'ouvrir le bon panneau des Réglages Système.
+ */
+async function ensureMediaAccess(): Promise<void> {
+  if (process.platform !== "darwin") return;
+  const kinds = [
+    { type: "microphone" as const, label: "Micro", pane: "Privacy_Microphone" },
+    { type: "camera" as const, label: "Caméra", pane: "Privacy_Camera" },
+  ];
+  const refused: typeof kinds = [];
+  for (const k of kinds) {
+    const before = systemPreferences.getMediaAccessStatus(k.type);
+    const granted = before === "granted" || (await systemPreferences.askForMediaAccess(k.type));
+    const after = systemPreferences.getMediaAccessStatus(k.type);
+    console.log(`[Main] accès ${k.type} : ${before} → ${granted ? "granted" : after}`);
+    if (!granted) refused.push(k);
+  }
+  if (!refused.length) return;
+
+  const names = refused.map((k) => k.label.toLowerCase()).join(" et ");
+  const { response } = await dialog.showMessageBox({
+    type: "warning",
+    message: `terminal-synth n'a pas accès : ${names}`,
+    detail:
+      "L'analyse audio et la webcam ne fonctionneront pas sans cet accès.\n\n" +
+      "Dans Réglages Système › Confidentialité et sécurité, active terminal-synth " +
+      `pour : ${refused.map((k) => k.label).join(", ")}. Puis relance l'app.`,
+    buttons: ["Ouvrir les Réglages", "Continuer sans"],
+    defaultId: 0,
+    cancelId: 1,
+  });
+  if (response === 0) {
+    await shell.openExternal(`x-apple.systempreferences:com.apple.preference.security?${refused[0]!.pane}`);
+  }
+}
+
 const testMode = process.argv.includes("--test-shaders");
 if (testMode) console.log("[Main] TEST MODE ENABLED");
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
+  await ensureMediaAccess();
+
   // Get CPU/GPU usage stats
   ipcMain.handle("stats:get-usage", () => {
     const cpus = os.cpus();
