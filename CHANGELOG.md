@@ -2,6 +2,14 @@
 
 All notable changes to Terminal-Synth are documented in this file.
 
+## [2.3.1] - 2026-12-01
+
+### 🍎 macOS : accès micro et caméra vérifiés à chaque lancement
+
+- **Au démarrage, l'app vérifie l'accès micro et caméra et le demande s'il manque**, avant d'ouvrir la fenêtre (`systemPreferences.askForMediaAccess`). Jusqu'ici, la demande système n'arrivait qu'au premier clic sur audio ou webcam, et l'audio restait muet tant qu'on n'y repassait pas.
+- **Si un accès a été refusé**, macOS ne redemande plus jamais de lui-même : l'app l'indique et propose d'ouvrir directement le bon panneau de Réglages Système › Confidentialité et sécurité.
+- Linux et Windows ne sont pas concernés.
+
 ## [2.3.0] - 2026-12-01
 
 ### 🍎 macOS : autorisations micro / caméra enfin mémorisées
